@@ -1,0 +1,182 @@
+.hero-section {
+  padding: 3rem 0;
+  position: relative;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr;
+  gap: 1.5rem;
+  min-height: 560px;
+}
+
+.main-banner {
+  border-radius: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 4rem;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.4s ease;
+}
+
+.main-banner:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.banner-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s ease;
+}
+
+.main-banner:hover .banner-bg {
+  transform: scale(1.05);
+}
+
+.main-bg {
+  background: linear-gradient(105deg, rgba(5, 150, 105, 0.95) 0%, rgba(5, 150, 105, 0.8) 40%, rgba(0, 0, 0, 0.2) 100%),
+              url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80');
+  background-size: cover;
+}
+
+.main-banner .banner-content {
+  max-width: 500px;
+  color: white;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.main-banner h2 {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: white;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.04em;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.main-banner p {
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 2.5rem;
+  font-weight: 500;
+}
+
+.side-banners {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.side-banner {
+  flex: 1;
+  border-radius: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  padding: 2.5rem;
+  display: flex;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.4s ease;
+}
+
+.side-banner:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.side-banner:hover .banner-bg {
+  transform: scale(1.05);
+}
+
+.staples-bg {
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.6) 70%),
+              url('https://images.unsplash.com/photo-1588964895597-cfccd6e2a0d9?auto=format&fit=crop&q=80');
+  background-size: cover;
+}
+
+.toys-bg {
+  background: linear-gradient(105deg, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.6) 70%),
+              url('https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&q=80');
+  background-size: cover;
+}
+
+.side-banner h3 {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.03em;
+}
+
+.top-side h3 { color: var(--text-main); }
+.bottom-side h3 { color: white; }
+
+.side-banner p {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+.top-side p { color: var(--primary-orange); }
+.bottom-side p { color: var(--accent-neon); }
+
+.btn-link {
+  background: none;
+  border: none;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: gap 0.2s;
+}
+
+.top-side .btn-link { color: var(--primary-green); }
+.bottom-side .btn-link { color: white; }
+
+.btn-link:hover { gap: 0.75rem; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: 1fr; min-height: auto; }
+  .side-banners { flex-direction: row; }
+}
+
+@media (max-width: 768px) {
+  .main-banner { padding: 3rem 2rem; }
+  .main-banner h2 { font-size: 3rem; }
+  .side-banners { flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+  .hero-section { padding: 1.5rem 0; }
+  .main-banner { padding: 2rem 1.5rem; border-radius: 1rem; }
+  .main-banner h2 { font-size: 2.25rem; margin-bottom: 1rem; }
+  .main-banner p { font-size: 1rem; margin-bottom: 1.5rem; }
+  .side-banner { padding: 1.5rem; border-radius: 1rem; }
+  .side-banner h3 { font-size: 1.5rem; }
+  .badge { font-size: 0.75rem; padding: 0.4rem 0.8rem; margin-bottom: 1rem; }
+}

@@ -1,0 +1,58 @@
+.category-products-section {
+  padding: 4rem 0;
+  background: white;
+  scroll-margin-top: 150px; /* Ensures navbar doesn't cover the title when scrolling */
+}
+
+/* Alternate background color for alternating sections */
+.category-products-section:nth-child(even) {
+  background: var(--bg-main);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 2rem;
+  padding-top: 1rem;
+}
+
+@media (max-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .category-products-section {
+    padding: 3rem 0;
+    scroll-margin-top: 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+  
+  /* On very small phones, we scale down the card contents slightly */
+  .category-products-section .product-image-wrapper {
+    height: 150px;
+  }
+  
+  .category-products-section .product-img {
+    padding: 1rem;
+  }
+  
+  .category-products-section .product-name {
+    font-size: 0.95rem;
+  }
+  
+  .category-products-section .current-price {
+    font-size: 1.25rem;
+  }
+  
+  .category-products-section .product-details {
+    padding: 1rem;
+  }
+}
